@@ -39,7 +39,7 @@ async function isAnimatedWebp(file: Blob): Promise<boolean> {
  * EXIF rotation themselves; older ones (Safari < 17) never read the option,
  * so for a JPEG the orientation is read here and applied when drawing.
  */
-async function decodeUpright(
+export async function decodeUpright(
   file: File
 ): Promise<{ bitmap: ImageBitmap; orientation: number }> {
   let honoured = false

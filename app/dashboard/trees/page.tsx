@@ -3,7 +3,8 @@ import { redirect } from 'next/navigation'
 
 import TreeManager from '@/components/TreeManager'
 import { getServerTranslations } from '@/lib/i18n/server'
-import type { TreeMemberInfo } from '@/types'
+import type { TreeAssignableUser, TreeMemberInfo } from '@/types'
+import { isMissingDatabaseFunction } from '@/utils/supabase/missingFunction'
 import { getIsAdmin, getSupabase } from '@/utils/supabase/queries'
 import { getActiveTree } from '@/utils/tree/serverTree'
 
@@ -25,15 +26,36 @@ export default async function TreesPage() {
   }
 
   let members: TreeMemberInfo[] = []
+  let assignableUsers: TreeAssignableUser[] = []
+  let needsUpgrade = false
   if (!active.isLegacy && active.activeTreeId) {
     const supabase = await getSupabase()
-    const { data, error } = await supabase.rpc('get_tree_members', {
-      p_tree_id: active.activeTreeId
-    })
-    if (error) {
-      console.error('Error fetching tree members:', error)
+    const [membersResult, assignableResult] = await Promise.all([
+      supabase.rpc('get_tree_members', {
+        p_tree_id: active.activeTreeId
+      }),
+      supabase.rpc('get_tree_assignable_users', {
+        p_tree_id: active.activeTreeId
+      })
+    ])
+
+    if (membersResult.error) {
+      console.error('Error fetching tree members:', membersResult.error)
+      if (isMissingDatabaseFunction(membersResult.error)) needsUpgrade = true
     } else {
-      members = (data ?? []) as TreeMemberInfo[]
+      members = (membersResult.data ?? []) as TreeMemberInfo[]
+    }
+
+    if (assignableResult.error) {
+      console.error(
+        'Error fetching assignable tree accounts:',
+        assignableResult.error
+      )
+      if (isMissingDatabaseFunction(assignableResult.error)) {
+        needsUpgrade = true
+      }
+    } else {
+      assignableUsers = (assignableResult.data ?? []) as TreeAssignableUser[]
     }
   }
 
@@ -54,6 +76,8 @@ export default async function TreesPage() {
           activeTreeId={active.activeTreeId}
           isGlobalAdmin={isGlobalAdmin}
           initialMembers={members}
+          initialAssignableUsers={assignableUsers}
+          needsUpgrade={needsUpgrade}
           isLegacy={active.isLegacy}
         />
       </div>

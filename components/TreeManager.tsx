@@ -10,6 +10,7 @@ import {
   Users,
   X
 } from 'lucide-react'
+import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 
@@ -23,13 +24,20 @@ import {
   updateTreeMemberRoleAction
 } from '@/app/actions/trees'
 import { useI18n } from '@/lib/i18n/useI18n'
-import type { AccessibleTree, TreeMemberInfo, TreeRole } from '@/types'
+import type {
+  AccessibleTree,
+  TreeAssignableUser,
+  TreeMemberInfo,
+  TreeRole
+} from '@/types'
 
 interface TreeManagerProps {
   initialTrees: AccessibleTree[]
   activeTreeId: string | null
   isGlobalAdmin: boolean
   initialMembers: TreeMemberInfo[]
+  initialAssignableUsers: TreeAssignableUser[]
+  needsUpgrade: boolean
   isLegacy: boolean
 }
 
@@ -44,6 +52,8 @@ export default function TreeManager({
   activeTreeId,
   isGlobalAdmin,
   initialMembers,
+  initialAssignableUsers,
+  needsUpgrade,
   isLegacy
 }: TreeManagerProps) {
   const { t } = useI18n()
@@ -58,10 +68,18 @@ export default function TreeManager({
   const [newDescription, setNewDescription] = useState('')
   const [renameId, setRenameId] = useState<string | null>(null)
   const [renameValue, setRenameValue] = useState('')
-  const [memberEmail, setMemberEmail] = useState('')
+  const [selectedUserId, setSelectedUserId] = useState('')
   const [memberRole, setMemberRole] = useState<TreeRole>('member')
 
   const activeTree = trees.find((tree) => tree.id === activeTreeId) ?? null
+  const assignableUsers = initialAssignableUsers.filter(
+    (user) => !members.some((member) => member.user_id === user.user_id)
+  )
+  const validSelectedUserId = assignableUsers.some(
+    (user) => user.user_id === selectedUserId
+  )
+    ? selectedUserId
+    : ''
 
   const run = async (
     action: () => Promise<{ error?: string; success?: boolean }>,
@@ -123,12 +141,13 @@ export default function TreeManager({
 
   const handleAddMember = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!activeTreeId) return
-    const ok = await run(() =>
-      addTreeMemberAction(activeTreeId, memberEmail, memberRole)
+    if (!activeTreeId || !validSelectedUserId) return
+    const ok = await run(
+      () => addTreeMemberAction(activeTreeId, validSelectedUserId, memberRole),
+      'treeMemberAdded'
     )
     if (ok) {
-      setMemberEmail('')
+      setSelectedUserId('')
       router.refresh()
     }
   }
@@ -176,6 +195,17 @@ export default function TreeManager({
       {isLegacy && (
         <div className='rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800'>
           {t('treesUpgradeRequired')}
+        </div>
+      )}
+
+      {needsUpgrade && (
+        <div className='rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800'>
+          <p>{t('treeMemberUpgradeRequired')}</p>
+          {isGlobalAdmin && (
+            <Link href='/dashboard/upgrade' className='btn mt-3 inline-flex'>
+              {t('upgrade')}
+            </Link>
+          )}
         </div>
       )}
 
@@ -343,35 +373,48 @@ export default function TreeManager({
             {t('treeMembersDescription')}
           </p>
 
-          <form
-            onSubmit={handleAddMember}
-            className='mb-5 flex flex-col gap-2 sm:flex-row'>
-            <input
-              type='email'
-              value={memberEmail}
-              onChange={(e) => setMemberEmail(e.target.value)}
-              required
-              placeholder={t('treeMemberEmailPlaceholder')}
-              className='input flex-1'
-              aria-label={t('email')}
-            />
-            <select
-              value={memberRole}
-              onChange={(e) => setMemberRole(e.target.value as TreeRole)}
-              className='input sm:w-40'
-              aria-label={t('treeMemberRole')}>
-              <option value='member'>{t('treeRoleMember')}</option>
-              <option value='editor'>{t('treeRoleEditor')}</option>
-              <option value='admin'>{t('treeRoleAdmin')}</option>
-            </select>
-            <button
-              type='submit'
-              disabled={busy}
-              className='btn-primary flex items-center justify-center gap-1.5 disabled:opacity-60'>
-              <UserPlus className='size-4' />
-              {t('treeMemberAdd')}
-            </button>
-          </form>
+          {!needsUpgrade &&
+            (assignableUsers.length > 0 ? (
+              <form
+                onSubmit={handleAddMember}
+                className='mb-5 flex flex-col gap-2 sm:flex-row'>
+                <select
+                  value={validSelectedUserId}
+                  onChange={(e) => setSelectedUserId(e.target.value)}
+                  required
+                  className='input flex-1'
+                  aria-label={t('treeMemberAccount')}>
+                  <option value='' disabled>
+                    {t('treeMemberSelectPlaceholder')}
+                  </option>
+                  {assignableUsers.map((user) => (
+                    <option key={user.user_id} value={user.user_id}>
+                      {user.email}
+                    </option>
+                  ))}
+                </select>
+                <select
+                  value={memberRole}
+                  onChange={(e) => setMemberRole(e.target.value as TreeRole)}
+                  className='input sm:w-40'
+                  aria-label={t('treeMemberRole')}>
+                  <option value='member'>{t('treeRoleMember')}</option>
+                  <option value='editor'>{t('treeRoleEditor')}</option>
+                  <option value='admin'>{t('treeRoleAdmin')}</option>
+                </select>
+                <button
+                  type='submit'
+                  disabled={busy || !validSelectedUserId}
+                  className='btn-primary flex items-center justify-center gap-1.5 disabled:opacity-60'>
+                  <UserPlus className='size-4' />
+                  {t('treeMemberAdd')}
+                </button>
+              </form>
+            ) : (
+              <p className='mb-5 rounded-xl border border-dashed border-stone-300 p-4 text-sm text-stone-500'>
+                {t('treeMemberNoApprovedAccounts')}
+              </p>
+            ))}
 
           {members.length === 0 ? (
             <p className='text-sm text-stone-500'>{t('treeMembersEmpty')}</p>

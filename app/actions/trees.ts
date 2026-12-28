@@ -5,6 +5,7 @@ import { cookies } from 'next/headers'
 
 import { getServerTranslations } from '@/lib/i18n/server'
 import type { TreeRole } from '@/types'
+import { isMissingDatabaseFunction } from '@/utils/supabase/missingFunction'
 import { getIsAdmin, getSupabase, getUser } from '@/utils/supabase/queries'
 import { TREE_COOKIE, TREE_COOKIE_MAX_AGE } from '@/utils/tree/constants'
 import { getAccessibleTrees } from '@/utils/tree/serverTree'
@@ -181,7 +182,7 @@ export async function deleteTreeAction(
 
 export async function addTreeMemberAction(
   treeId: string,
-  email: string,
+  userId: string,
   role: TreeRole
 ): Promise<TreeActionResult> {
   const { t } = await getServerTranslations()
@@ -190,19 +191,27 @@ export async function addTreeMemberAction(
   if (role !== 'admin' && role !== 'editor' && role !== 'member') {
     return { error: t('treeMemberInvalidRole') }
   }
-  const trimmedEmail = email.trim()
-  if (!trimmedEmail) return { error: t('treeMemberEmailRequired') }
+  if (!isUuid(userId)) return { error: t('treeMemberNotFound') }
 
   const supabase = await getSupabase()
-  const { error } = await supabase.rpc('add_tree_member_by_email', {
+  const { error } = await supabase.rpc('add_tree_member_by_user_id', {
     p_tree_id: treeId,
-    p_email: trimmedEmail,
+    p_user_id: userId,
     p_role: role
   })
 
   if (error) {
+    if (isMissingDatabaseFunction(error)) {
+      return { error: t('treeMemberUpgradeRequired') }
+    }
+    if (error.message.includes('user_not_approved')) {
+      return { error: t('treeMemberNotApproved') }
+    }
     if (error.message.includes('user_not_found') || error.code === 'P0002') {
       return { error: t('treeMemberNotFound') }
+    }
+    if (error.message.includes('invalid_role')) {
+      return { error: t('treeMemberInvalidRole') }
     }
     if (error.message.includes('last_admin')) {
       return { error: t('treeLastAdminBlocked') }

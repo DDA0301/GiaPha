@@ -26,7 +26,7 @@ export default function MemberGenerationView({
   const { t } = useI18n()
 
   return (
-    <div className='space-y-12'>
+    <div className='space-y-12 md:space-y-8'>
       {Object.entries(
         sortedPersons.reduce(
           (acc, person) => {
@@ -53,25 +53,25 @@ export default function MemberGenerationView({
           })
 
           return (
-            <div key={gen} className='space-y-6'>
+            <div key={gen} className='space-y-6 md:space-y-4'>
               <div className='flex items-center gap-3'>
                 <div className='h-px flex-1 bg-stone-200'></div>
-                <h3 className='rounded-full border border-amber-200/50 bg-amber-50 px-4 py-1.5 font-serif text-lg font-semibold text-amber-800'>
+                <h3 className='rounded-full border border-amber-200/50 bg-amber-50 px-4 py-1.5 font-serif text-lg font-semibold text-amber-800 md:px-3 md:py-1 md:text-base'>
                   {gen === '0'
                     ? t('unknownGeneration')
                     : t('generationOf', { generation: gen })}
                 </h3>
                 <div className='h-px flex-1 bg-stone-200'></div>
               </div>
-              <div className='space-y-9'>
+              <div className='space-y-9 md:space-y-5'>
                 {Array.from(familiesMap.values()).map((famPersons, idx) => (
                   // Off-screen families skip rendering. The top padding keeps the
                   // parent label (positioned above the card) inside the
                   // paint-contained box so it isn't clipped.
                   <div
                     key={idx}
-                    className='pt-3 [contain-intrinsic-size:auto_480px] [content-visibility:auto]'>
-                    <div className='relative rounded-[2.5rem] border border-stone-300 bg-white p-5 sm:p-8'>
+                    className='pt-3 [contain-intrinsic-size:auto_480px] [content-visibility:auto] md:pt-2 md:[contain-intrinsic-size:auto_280px]'>
+                    <div className='relative rounded-[2.5rem] border border-stone-300 bg-white p-5 sm:p-8 md:rounded-3xl md:p-4'>
                       <FamilyLabel
                         famPersons={famPersons}
                         familyIndex={idx}
@@ -79,7 +79,7 @@ export default function MemberGenerationView({
                         parentsOf={parentsOf}
                         personMap={personMap}
                       />
-                      <div className='grid grid-cols-1 gap-x-6 gap-y-10 md:grid-cols-2 lg:grid-cols-3'>
+                      <div className='grid grid-cols-1 gap-x-6 gap-y-10 md:grid-cols-3 md:gap-x-3 md:gap-y-4 lg:grid-cols-4 xl:grid-cols-5'>
                         {groupIntoCoupleGroups(famPersons, spousesOf).map(
                           (group, gIdx) => {
                             const isCouple = group.length > 1
@@ -103,13 +103,13 @@ export default function MemberGenerationView({
                                 {isCouple && (
                                   <>
                                     {/* Desktop & Tablet background */}
-                                    <div className='absolute -inset-3 z-0 hidden rounded-4xl border border-amber-200/80 bg-amber-50/70 md:block lg:-inset-4'></div>
+                                    <div className='absolute -inset-3 z-0 hidden rounded-2xl border border-amber-200/80 bg-amber-50/70 md:-inset-2 md:block lg:-inset-2'></div>
                                     {/* Mobile background */}
                                     <div className='absolute -inset-2 z-0 rounded-3xl border border-amber-200/80 bg-amber-50/70 md:hidden'></div>
                                   </>
                                 )}
                                 <div
-                                  className={`relative z-10 grid grid-cols-1 ${innerGridClass} h-full gap-y-6 md:gap-x-6`}>
+                                  className={`relative z-10 grid grid-cols-1 ${innerGridClass} h-full gap-y-6 md:gap-x-3 md:gap-y-4`}>
                                   {group.map((person, pIdx) => (
                                     <div
                                       key={person.id}
@@ -117,7 +117,7 @@ export default function MemberGenerationView({
                                       <PersonCard person={person} />
                                       {/* Visual link between spouses (desktop >= md) */}
                                       {isCouple && pIdx < group.length - 1 && (
-                                        <div className='absolute top-[50%] -right-3 z-10 hidden h-0.5 w-6 translate-x-1/2 bg-amber-300 md:block'></div>
+                                        <div className='absolute top-[50%] -right-1.5 z-10 hidden h-0.5 w-3 translate-x-1/2 bg-amber-300 md:block'></div>
                                       )}
                                       {/* Visual link between spouses (mobile < md) */}
                                       {isCouple && pIdx < group.length - 1 && (

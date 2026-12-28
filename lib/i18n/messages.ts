@@ -1552,10 +1552,14 @@ export const messages = {
       'Xóa cây "{name}"? Toàn bộ thành viên và dữ liệu trong cây này sẽ bị xóa vĩnh viễn.',
     treeMembersTitle: 'Thành viên cây {name}',
     treeMembersDescription:
-      'Thêm người dùng đã có tài khoản bằng email của họ vào cây đang xem. Mỗi người chỉ xem được những cây được thêm vào và tài khoản phải được duyệt trước. Quản trị viên cây có thể quản lý thành viên, người biên tập được thêm/sửa dữ liệu, thành viên chỉ xem.',
+      'Chọn tài khoản đã đăng ký và được duyệt để thêm vào cây đang xem. Tài khoản chờ duyệt hoặc đang bị khóa sẽ không hiện trong danh sách. Mỗi người chỉ xem được những cây được thêm vào; quản trị viên cây có thể quản lý thành viên, người biên tập được thêm/sửa dữ liệu, thành viên chỉ xem.',
     treeMembersEmpty: 'Chưa có thành viên nào khác trong cây này.',
-    treeMemberEmailPlaceholder: 'Email người dùng đã đăng ký',
+    treeMemberAccount: 'Tài khoản',
+    treeMemberSelectPlaceholder: 'Chọn tài khoản đã được duyệt',
+    treeMemberNoApprovedAccounts:
+      'Không còn tài khoản nào đã được đăng ký và duyệt để thêm vào cây này.',
     treeMemberAdd: 'Thêm thành viên',
+    treeMemberAdded: 'Đã thêm thành viên vào cây.',
     treeMemberRole: 'Vai trò',
     treeMemberRemove: 'Xóa khỏi cây',
     treeMemberRemoveConfirm: 'Xóa {email} khỏi cây này?',
@@ -1571,10 +1575,12 @@ export const messages = {
     treeDeleteError: 'Không xóa được cây gia phả. Vui lòng thử lại.',
     treeLastDeleteBlocked: 'Không thể xóa cây cuối cùng.',
     treeMemberInvalidRole: 'Vai trò không hợp lệ.',
-    treeMemberEmailRequired: 'Vui lòng nhập email người dùng.',
     treeMemberNotFound:
-      'Không tìm thấy người dùng với email này. Họ cần đăng ký tài khoản trước.',
+      'Không tìm thấy tài khoản này. Có thể tài khoản đã bị xóa.',
+    treeMemberNotApproved: 'Tài khoản này chưa được duyệt hoặc đang bị khóa.',
     treeMemberAddError: 'Không thêm được thành viên. Vui lòng thử lại.',
+    treeMemberUpgradeRequired:
+      'Tính năng thêm thành viên cần nâng cấp cơ sở dữ liệu. Hãy chạy migration để tiếp tục.',
     treeMemberUpdateError: 'Không cập nhật được vai trò thành viên.',
     treeLastAdminBlocked: 'Cây cần ít nhất một quản trị viên.',
     treeMemberRemoveError: 'Không xóa được thành viên khỏi cây.',
@@ -1640,7 +1646,77 @@ export const messages = {
     publicShareOtherGeneration: 'Chưa rõ đời',
     publicShareSpouse: 'Vợ/chồng',
     publicShareParents: 'Cha/mẹ',
-    publicShareChildren: 'Con'
+    publicShareChildren: 'Con',
+    publicShareTreeHint: 'Chọn một thành viên để xem chi tiết.',
+    guideTitle: 'Hướng dẫn',
+    guideDescription: 'Hướng dẫn đầy đủ các thao tác và chức năng',
+    guidePageTitle: 'Hướng dẫn sử dụng',
+    guidePageDescription:
+      'Toàn bộ thao tác để sử dụng các chức năng trong ứng dụng, xếp theo từng việc bạn muốn làm. Bấm vào mục lục để chuyển nhanh.',
+    guideToc: 'Mục lục',
+    guideOpenFeature: 'Mở chức năng',
+    guideTip: 'Mẹo',
+    guideNote: 'Lưu ý',
+    sketchTitle: 'Ảnh nét vẽ',
+    sketchDescription:
+      'Chuyển ảnh chụp thành chân dung nét vẽ để làm ảnh đại diện',
+    sketchPageTitle: 'Biến ảnh thành nét vẽ',
+    sketchPageDescription:
+      'Tải ảnh chân dung lên để chuyển thành tranh nét vẽ đơn giản, vẫn giữ rõ khuôn mặt, rồi dùng chính ảnh đó làm ảnh đại diện cho thành viên.',
+    sketchStep1: 'Chọn ảnh',
+    sketchStep2: 'Chọn kiểu vẽ',
+    sketchStep3: 'Dùng làm ảnh đại diện',
+    sketchUploadTitle: 'Tải ảnh lên',
+    sketchUploadHint:
+      'Kéo ảnh vào đây hoặc bấm để chọn. Hỗ trợ JPG, PNG, WebP, GIF tối đa 20 MB.',
+    sketchChooseAnother: 'Chọn ảnh khác',
+    sketchErrorTooLarge: 'Ảnh quá lớn. Vui lòng chọn ảnh nhỏ hơn 20 MB.',
+    sketchErrorUnsupported:
+      'Định dạng ảnh không được hỗ trợ. Vui lòng dùng JPG, PNG, WebP hoặc GIF.',
+    sketchErrorDecode: 'Không đọc được ảnh này. Vui lòng thử ảnh khác.',
+    sketchErrorProcess: 'Không thể tạo ảnh nét vẽ. Vui lòng thử lại.',
+    sketchErrorMissingImage: 'Thiếu ảnh nét vẽ. Vui lòng tạo ảnh lại rồi thử.',
+    sketchErrorNotPng: 'Ảnh nét vẽ không hợp lệ.',
+    sketchErrorImageTooLarge: 'Ảnh nét vẽ quá lớn.',
+    sketchApplyAccessDenied: 'Phiên đăng nhập đã hết. Vui lòng đăng nhập lại.',
+    sketchApplyError: 'Không thể đặt ảnh đại diện. Vui lòng thử lại.',
+    sketchGenerating: 'Đang tạo ảnh nét vẽ...',
+    sketchPreviewOriginal: 'Ảnh gốc',
+    sketchPreviewResult: 'Ảnh nét vẽ',
+    sketchPreviewAlt: 'Ảnh nét vẽ chân dung',
+    sketchStyleTitle: 'Độ chi tiết',
+    sketchStyleSimple: 'Đơn giản',
+    sketchStyleSimpleHint: 'Ít nét, chỉ giữ đường bao khuôn mặt.',
+    sketchStyleBalanced: 'Cân bằng',
+    sketchStyleBalancedHint:
+      'Đủ nét để nhận ra khuôn mặt, vẫn gọn khi thu nhỏ.',
+    sketchStyleDetailed: 'Chi tiết',
+    sketchStyleDetailedHint: 'Nhiều nét hơn, giữ thêm tóc và nếp mặt.',
+    sketchFramingTitle: 'Cách cắt ảnh',
+    sketchFramingPortrait: 'Ưu tiên khuôn mặt',
+    sketchFramingCenter: 'Chính giữa',
+    sketchFramingHint: 'Ảnh dọc sẽ lấy phần trên (đầu và mặt) làm trọng tâm.',
+    sketchAvatarPreviewTitle: 'Xem thử ở cỡ ảnh đại diện',
+    sketchDownload: 'Tải ảnh PNG',
+    sketchApplyTitle: 'Dùng làm ảnh đại diện',
+    sketchChooseMember: 'Chọn thành viên',
+    sketchApplyButton: 'Đặt làm ảnh đại diện',
+    sketchApplying: 'Đang lưu...',
+    sketchApplySuccess: 'Đã đặt ảnh nét vẽ làm ảnh đại diện của {name}.',
+    sketchApplyNoPermission:
+      'Bạn chỉ có quyền xem cây này nên không thể đổi ảnh đại diện. Bạn vẫn có thể tải ảnh nét vẽ về máy.',
+    sketchApplyNoMembers: 'Cây hiện tại chưa có thành viên nào để gắn ảnh.',
+    sketchTreeScope: 'Thành viên thuộc cây đang mở: {name}',
+    sketchTipsTitle: 'Mẹo để ảnh rõ nét',
+    sketchTip1:
+      'Chọn ảnh chân dung rõ mặt, ánh sáng đều, mặt chiếm phần lớn khung hình.',
+    sketchTip2: 'Ảnh nền đơn giản, ít vật che mặt sẽ cho đường nét sạch hơn.',
+    sketchTip3:
+      'Nếu ảnh gốc là ảnh dọc, chọn "Ưu tiên khuôn mặt" để không bị cắt mất đầu.',
+    sketchPrivacyNote:
+      'Ảnh được xử lý ngay trên trình duyệt của bạn. Ảnh gốc không được tải lên máy chủ; chỉ ảnh nét vẽ PNG được lưu khi bạn bấm đặt làm ảnh đại diện.',
+    sketchEmptyTitle: 'Chưa có ảnh',
+    sketchEmptyHint: 'Chọn một ảnh chân dung để bắt đầu.'
   },
   en: {
     ...globalErrorMessages.en,
@@ -3202,10 +3278,14 @@ export const messages = {
       'Delete tree "{name}"? All members and data in this tree will be permanently deleted.',
     treeMembersTitle: 'Members of {name}',
     treeMembersDescription:
-      'Add registered users by their email to the tree you are viewing. Each user can only see the trees they were added to, and their account must be approved first. Tree admins can manage members, editors can add or edit data, and members have view-only access.',
+      'Choose a registered and approved account to add to the tree you are viewing. Pending or locked accounts are not shown in the list. Each user can only see the trees they were added to; tree admins can manage members, editors can add or edit data, and members have view-only access.',
     treeMembersEmpty: 'No members in this tree yet.',
-    treeMemberEmailPlaceholder: 'Registered user email',
+    treeMemberAccount: 'Account',
+    treeMemberSelectPlaceholder: 'Choose an approved account',
+    treeMemberNoApprovedAccounts:
+      'There are no registered and approved accounts left to add to this tree.',
     treeMemberAdd: 'Add member',
+    treeMemberAdded: 'Member added to the tree.',
     treeMemberRole: 'Role',
     treeMemberRemove: 'Remove from tree',
     treeMemberRemoveConfirm: 'Remove {email} from this tree?',
@@ -3221,10 +3301,11 @@ export const messages = {
     treeDeleteError: 'Could not delete the family tree. Please try again.',
     treeLastDeleteBlocked: 'The last tree cannot be deleted.',
     treeMemberInvalidRole: 'Invalid role.',
-    treeMemberEmailRequired: 'Please enter a user email.',
-    treeMemberNotFound:
-      'No user was found with this email. They need to register an account first.',
+    treeMemberNotFound: 'This account was not found. It may have been deleted.',
+    treeMemberNotApproved: 'This account is not approved or is locked.',
     treeMemberAddError: 'Could not add the member. Please try again.',
+    treeMemberUpgradeRequired:
+      'Adding members requires a database upgrade. Run the pending migrations to continue.',
     treeMemberUpdateError: 'Could not update the member role.',
     treeLastAdminBlocked: 'A tree needs at least one admin.',
     treeMemberRemoveError: 'Could not remove the member from this tree.',
@@ -3289,7 +3370,79 @@ export const messages = {
     publicShareOtherGeneration: 'Unknown generation',
     publicShareSpouse: 'Spouse',
     publicShareParents: 'Parents',
-    publicShareChildren: 'Children'
+    publicShareChildren: 'Children',
+    publicShareTreeHint: 'Select a member to see details.',
+    guideTitle: 'Guide',
+    guideDescription: 'Complete guide to every feature and how to use it',
+    guidePageTitle: 'User guide',
+    guidePageDescription:
+      'Every action you need to use the app, organised by what you want to do. Pick a topic in the contents to jump straight to it.',
+    guideToc: 'Contents',
+    guideOpenFeature: 'Open feature',
+    guideTip: 'Tip',
+    guideNote: 'Note',
+    sketchTitle: 'Line sketch',
+    sketchDescription: 'Turn a photo into a simple line-drawing avatar',
+    sketchPageTitle: 'Photo to line sketch',
+    sketchPageDescription:
+      'Upload a portrait photo, turn it into a simple line drawing that still clearly shows the face, then use it as a member avatar.',
+    sketchStep1: 'Choose a photo',
+    sketchStep2: 'Pick a drawing style',
+    sketchStep3: 'Use as avatar',
+    sketchUploadTitle: 'Upload a photo',
+    sketchUploadHint:
+      'Drop a photo here or click to choose one. JPG, PNG, WebP, GIF up to 20 MB.',
+    sketchChooseAnother: 'Choose another photo',
+    sketchErrorTooLarge:
+      'This photo is too large. Please choose one under 20 MB.',
+    sketchErrorUnsupported:
+      'Unsupported image format. Please use JPG, PNG, WebP, or GIF.',
+    sketchErrorDecode: 'Could not read this photo. Please try another one.',
+    sketchErrorProcess: 'Could not create the sketch. Please try again.',
+    sketchErrorMissingImage: 'Missing sketch image. Please create it again.',
+    sketchErrorNotPng: 'The sketch image is not valid.',
+    sketchErrorImageTooLarge: 'The sketch image is too large.',
+    sketchApplyAccessDenied: 'Your session has ended. Please sign in again.',
+    sketchApplyError: 'Could not set the avatar. Please try again.',
+    sketchGenerating: 'Drawing the sketch...',
+    sketchPreviewOriginal: 'Original',
+    sketchPreviewResult: 'Sketch',
+    sketchPreviewAlt: 'Portrait line sketch',
+    sketchStyleTitle: 'Detail level',
+    sketchStyleSimple: 'Simple',
+    sketchStyleSimpleHint: 'Fewest lines, keeps the face outline.',
+    sketchStyleBalanced: 'Balanced',
+    sketchStyleBalancedHint:
+      'Enough lines to recognise the face and stay clear when small.',
+    sketchStyleDetailed: 'Detailed',
+    sketchStyleDetailedHint: 'More lines, keeps hair and facial detail.',
+    sketchFramingTitle: 'Crop',
+    sketchFramingPortrait: 'Face first',
+    sketchFramingCenter: 'Centered',
+    sketchFramingHint: 'Tall photos focus on the upper part (head and face).',
+    sketchAvatarPreviewTitle: 'Preview at avatar size',
+    sketchDownload: 'Download PNG',
+    sketchApplyTitle: 'Use as member avatar',
+    sketchChooseMember: 'Choose a member',
+    sketchApplyButton: 'Set as avatar',
+    sketchApplying: 'Saving...',
+    sketchApplySuccess: 'The sketch is now {name}’s avatar.',
+    sketchApplyNoPermission:
+      'You can only view this tree, so you cannot change avatars. You can still download the sketch.',
+    sketchApplyNoMembers:
+      'This tree has no members to attach the photo to yet.',
+    sketchTreeScope: 'Members from the open tree: {name}',
+    sketchTipsTitle: 'Tips for a clear sketch',
+    sketchTip1:
+      'Use a clear portrait with even lighting where the face fills most of the frame.',
+    sketchTip2:
+      'A plain background and nothing covering the face give cleaner lines.',
+    sketchTip3:
+      'For a tall photo, choose "Face first" so the head is not cropped off.',
+    sketchPrivacyNote:
+      'Photos are processed right in your browser. The original is never uploaded; only the PNG sketch is saved when you set it as an avatar.',
+    sketchEmptyTitle: 'No photo yet',
+    sketchEmptyHint: 'Choose a portrait photo to begin.'
   }
 } as const
 

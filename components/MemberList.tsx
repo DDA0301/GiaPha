@@ -166,11 +166,11 @@ export default function MemberList({
               personMap={personMap}
             />
           ) : (
-            <div className='grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3'>
+            <div className='grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 md:gap-3 lg:grid-cols-4 xl:grid-cols-5'>
               {shown.map((person) => (
                 <div
                   key={person.id}
-                  className='[contain-intrinsic-size:auto_120px] [content-visibility:auto]'>
+                  className='[contain-intrinsic-size:auto_120px] [content-visibility:auto] md:[contain-intrinsic-size:auto_84px]'>
                   <PersonCard person={person} />
                 </div>
               ))}

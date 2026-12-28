@@ -1,6 +1,7 @@
 import {
   ArrowRight,
   BarChart2,
+  BookOpen,
   Cake,
   CalendarDays,
   Database,
@@ -9,6 +10,7 @@ import {
   Image as ImageIcon,
   ListOrdered,
   Network,
+  PenLine,
   Star,
   Users,
   type LucideIcon
@@ -113,6 +115,18 @@ export default async function DashboardLaunchpad() {
       description: t('galleryDescriptionShort'),
       icon: ImageIcon,
       href: '/dashboard/gallery'
+    },
+    {
+      title: t('guideTitle'),
+      description: t('guideDescription'),
+      icon: BookOpen,
+      href: '/dashboard/guide'
+    },
+    {
+      title: t('sketchTitle'),
+      description: t('sketchDescription'),
+      icon: PenLine,
+      href: '/dashboard/sketch'
     }
   ]
 

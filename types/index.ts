@@ -35,6 +35,11 @@ export interface TreeMemberInfo {
   created_at: string
 }
 
+export interface TreeAssignableUser {
+  user_id: string
+  email: string
+}
+
 export interface TreeShare {
   id: string
   tree_id: string

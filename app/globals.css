@@ -155,6 +155,79 @@ select {
   }
 }
 
+/* Public shared tree: compact version of the family-tree connector lines */
+.public-tree ul {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding-top: 18px;
+  padding-left: 0;
+  user-select: none;
+}
+.public-tree li {
+  float: left;
+  position: relative;
+  padding: 18px 4px 0;
+  text-align: center;
+  list-style-type: none;
+}
+.public-tree li::before,
+.public-tree li::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 50%;
+  width: 50%;
+  height: 18px;
+  border-top: 2px solid var(--color-stone-300);
+}
+.public-tree li::after {
+  right: auto;
+  left: 50%;
+  border-left: 2px solid var(--color-stone-300);
+}
+.public-tree li:only-child::after {
+  display: none;
+}
+.public-tree ul:first-child > li {
+  padding-top: 0;
+}
+.public-tree ul:first-child > li::before {
+  display: none;
+}
+.public-tree li:first-child::before,
+.public-tree li:last-child::after {
+  border: 0 none;
+}
+.public-tree li:last-child::before {
+  border-right: 2px solid var(--color-stone-300);
+  border-radius: 0 12px 0 0;
+}
+.public-tree li:first-child::after {
+  border-radius: 12px 0 0 0;
+}
+.public-tree li:only-child::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: auto;
+  left: 50%;
+  width: 0;
+  height: 18px;
+  border: 0;
+  border-left: 2px solid var(--color-stone-300);
+  border-radius: 0;
+}
+.public-tree ul ul::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 0;
+  height: 18px;
+  border-left: 2px solid var(--color-stone-300);
+}
+
 /* Family tree: a branch the user just expanded fades and slides in.
    Opacity and translate only, so nothing around it re-lays out. */
 .tree-branch-enter {
@@ -194,7 +267,7 @@ select {
 }
 
 .input {
-  @apply w-full rounded-xl border border-border bg-surface px-3 py-2.5 text-sm text-stone-800 outline-none transition-colors duration-200 placeholder:text-stone-400 focus:border-amber-400;
+  @apply w-full rounded-xl border border-border bg-surface px-3 py-2.5 text-sm text-stone-800 transition-colors duration-200 outline-none placeholder:text-stone-400 focus:border-amber-400;
 }
 
 .btn-secondary {

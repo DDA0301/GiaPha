@@ -5,10 +5,12 @@ import {
   BarChart2,
   BookOpen,
   ChevronDown,
+  CircleHelp,
   Database,
   FolderTree,
   GitMerge,
   Network,
+  PenLine,
   Search,
   Share2,
   ShieldCheck,
@@ -75,6 +77,18 @@ export default function HeaderMenu() {
       icon: BarChart2,
       label: t('statistics'),
       hover: 'hover:bg-purple-50 hover:text-purple-700'
+    },
+    {
+      href: '/dashboard/sketch',
+      icon: PenLine,
+      label: t('sketchTitle'),
+      hover: 'hover:bg-amber-50 hover:text-amber-700'
+    },
+    {
+      href: '/dashboard/guide',
+      icon: CircleHelp,
+      label: t('guideTitle'),
+      hover: 'hover:bg-amber-50 hover:text-amber-700'
     }
   ]
 
@@ -143,7 +157,7 @@ export default function HeaderMenu() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.95 }}
             transition={{ duration: 0.15, ease: 'easeOut' }}
-            className='absolute right-0 z-50 mt-2 w-56 overflow-hidden rounded-3xl border border-border bg-surface py-2'>
+            className='absolute right-0 z-50 mt-2 max-h-[calc(100vh-5rem)] w-56 overflow-x-hidden overflow-y-auto rounded-3xl border border-border bg-surface py-2'>
             <div className='border-b border-stone-100 bg-stone-50/50 px-4 py-3'>
               <p className='mb-0.5 text-sm font-medium text-stone-500'>
                 {t('account')}
