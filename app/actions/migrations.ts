@@ -11,7 +11,7 @@ import { databaseUrl as readDatabaseUrl } from '@/utils/supabase/env'
 import { getIsAdmin } from '@/utils/supabase/queries'
 import { compareVersions, parseVersion } from '@/utils/version'
 
-const SOURCE_REPOSITORY = 'homielab/giapha-os'
+const SOURCE_REPOSITORY = 'DDA0301/GiaPha'
 const SOURCE_BRANCH = 'main'
 const SOURCE_README_URL = `https://github.com/${SOURCE_REPOSITORY}/blob/${SOURCE_BRANCH}/docs/vi/nang-cap.md#hướng-dẫn-cập-nhật-source-code`
 const SOURCE_README_EN_URL = `https://github.com/${SOURCE_REPOSITORY}/blob/${SOURCE_BRANCH}/docs/en/upgrade.md#source-code-updates`

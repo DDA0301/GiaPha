@@ -20,7 +20,7 @@ export default async function TreesPage() {
     getIsAdmin()
   ])
 
-  if (!active.isTreeAdmin) {
+  if (!active.isTreeAdmin && !isGlobalAdmin) {
     redirect('/dashboard')
   }
 

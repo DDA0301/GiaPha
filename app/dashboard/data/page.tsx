@@ -8,6 +8,7 @@ import LunarRecompute from '@/components/LunarRecompute'
 import { getServerTranslations } from '@/lib/i18n/server'
 import { restoreMaxBytes } from '@/utils/restoreLimit'
 import { getProfile } from '@/utils/supabase/queries'
+import { getActiveTree } from '@/utils/tree/serverTree'
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getServerTranslations()
@@ -16,9 +17,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function DataManagementPage() {
-  const [{ t }, profile] = await Promise.all([
+  const [{ t }, profile, activeTree] = await Promise.all([
     getServerTranslations(),
-    getProfile()
+    getProfile(),
+    getActiveTree()
   ])
 
   if (profile?.role !== 'admin' || !profile.is_active) {
@@ -38,6 +40,11 @@ export default async function DataManagementPage() {
             <p className='mt-2 max-w-2xl text-sm text-stone-500 sm:text-sm'>
               {t('backupDescription')}
             </p>
+            {!activeTree.isLegacy && activeTree.tree && (
+              <p className='mt-3 rounded-xl border border-border bg-surface px-4 py-2.5 text-sm text-stone-600'>
+                {t('dataActiveTree', { name: activeTree.tree.name })}
+              </p>
+            )}
           </div>
         </div>
 

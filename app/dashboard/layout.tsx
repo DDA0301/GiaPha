@@ -1,3 +1,4 @@
+import { FolderTree } from 'lucide-react'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import React from 'react'
@@ -11,8 +12,8 @@ import RealtimeSync from '@/components/RealtimeSync'
 import { TreeProvider } from '@/components/TreeProvider'
 import { UserProvider } from '@/components/UserProvider'
 import { getServerTranslations } from '@/lib/i18n/server'
-import { getActiveTree } from '@/utils/tree/serverTree'
 import { getProfile, getUser } from '@/utils/supabase/queries'
+import { getActiveTree } from '@/utils/tree/serverTree'
 
 export default async function DashboardLayout({
   children
@@ -26,8 +27,28 @@ export default async function DashboardLayout({
   }
 
   const profile = await getProfile()
+  const isPending = !profile?.is_active
+  const activeTree = isPending ? null : await getActiveTree()
+  const noTreeAccess = Boolean(
+    activeTree &&
+    !activeTree.isLegacy &&
+    !activeTree.tree &&
+    profile?.role !== 'admin'
+  )
 
-  if (!profile?.is_active) {
+  if (isPending || noTreeAccess) {
+    const gate = isPending
+      ? {
+          title: t('pendingTitle'),
+          description: t('pendingDescription'),
+          note: t('pendingNote')
+        }
+      : {
+          title: t('treeNoAccessTitle'),
+          description: t('treeNoAccessDescription'),
+          note: t('treeNoAccessNote')
+        }
+
     return (
       <div className='flex min-h-screen flex-col bg-neutral font-sans text-primary'>
         <header className='sticky top-0 z-30 border-b border-stone-200 bg-white/80 transition-colors duration-200'>
@@ -50,26 +71,28 @@ export default async function DashboardLayout({
         <main className='flex flex-1 flex-col items-center justify-center p-4'>
           <div className='card-feature w-full max-w-md text-center'>
             <div className='mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-amber-100 text-amber-600'>
-              <svg
-                className='size-8'
-                fill='none'
-                stroke='currentColor'
-                viewBox='0 0 24 24'>
-                <path
-                  strokeLinecap='round'
-                  strokeLinejoin='round'
-                  strokeWidth={2}
-                  d='M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z'
-                />
-              </svg>
+              {isPending ? (
+                <svg
+                  className='size-8'
+                  fill='none'
+                  stroke='currentColor'
+                  viewBox='0 0 24 24'>
+                  <path
+                    strokeLinecap='round'
+                    strokeLinejoin='round'
+                    strokeWidth={2}
+                    d='M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z'
+                  />
+                </svg>
+              ) : (
+                <FolderTree className='size-8' />
+              )}
             </div>
             <h2 className='mb-2 font-serif text-2xl font-semibold text-stone-800'>
-              {t('pendingTitle')}
+              {gate.title}
             </h2>
-            <p className='text-stone-600'>{t('pendingDescription')}</p>
-            <p className='mt-4 text-sm text-stone-500 italic'>
-              {t('pendingNote')}
-            </p>
+            <p className='text-stone-600'>{gate.description}</p>
+            <p className='mt-4 text-sm text-stone-500 italic'>{gate.note}</p>
           </div>
         </main>
         <Footer className='mt-auto border-t border-stone-200 bg-white' />
@@ -77,7 +100,9 @@ export default async function DashboardLayout({
     )
   }
 
-  const activeTree = await getActiveTree()
+  if (!activeTree) {
+    redirect('/login')
+  }
 
   return (
     <TreeProvider

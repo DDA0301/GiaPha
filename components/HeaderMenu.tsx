@@ -2,14 +2,12 @@
 
 import { AnimatePresence, m } from 'framer-motion'
 import {
-  ArrowUpCircle,
   BarChart2,
   BookOpen,
   ChevronDown,
   Database,
   FolderTree,
   GitMerge,
-  Info,
   Network,
   Search,
   Share2,
@@ -113,12 +111,6 @@ export default function HeaderMenu() {
       icon: Database,
       label: t('backupRestore'),
       hover: 'hover:bg-teal-50 hover:text-teal-700'
-    },
-    {
-      href: '/dashboard/upgrade',
-      icon: ArrowUpCircle,
-      label: t('upgrade'),
-      hover: 'hover:bg-amber-50 hover:text-amber-700'
     }
   ]
 
@@ -219,13 +211,6 @@ export default function HeaderMenu() {
                 className='flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-stone-700 transition-colors hover:bg-amber-50 hover:text-amber-700'>
                 <ShieldCheck className='size-4' />
                 {t('accountSecurity')}
-              </Link>
-              <Link
-                href='/about'
-                onClick={close}
-                className='flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-stone-700 transition-colors hover:bg-rose-50 hover:text-rose-700'>
-                <Info className='size-4' />
-                {t('about')}
               </Link>
               <LogoutButton />
             </div>

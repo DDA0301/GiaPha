@@ -1,6 +1,5 @@
 import {
   ArrowRight,
-  ArrowUpCircle,
   BarChart2,
   Cake,
   CalendarDays,
@@ -8,7 +7,6 @@ import {
   Flower2,
   GitMerge,
   Image as ImageIcon,
-  Info,
   ListOrdered,
   Network,
   Star,
@@ -115,12 +113,6 @@ export default async function DashboardLaunchpad() {
       description: t('galleryDescriptionShort'),
       icon: ImageIcon,
       href: '/dashboard/gallery'
-    },
-    {
-      title: t('about'),
-      description: t('aboutDescriptionShort'),
-      icon: Info,
-      href: '/about'
     }
   ]
 
@@ -142,12 +134,6 @@ export default async function DashboardLaunchpad() {
       description: t('backupDescriptionShort'),
       icon: Database,
       href: '/dashboard/data'
-    },
-    {
-      title: t('upgrade'),
-      description: t('upgradeDescriptionShort'),
-      icon: ArrowUpCircle,
-      href: '/dashboard/upgrade'
     }
   ]
 

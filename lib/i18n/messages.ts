@@ -791,6 +791,8 @@ export const messages = {
     backupTitle: 'Sao lưu & Phục hồi',
     backupDescription:
       'Quản lý dữ liệu an toàn. Bạn có thể tải xuống bản sao lưu để lưu trữ hoặc phục hồi lại dữ liệu từ file đã lưu. Tính năng này chỉ dành cho Quản trị viên.',
+    dataActiveTree:
+      'Các thao tác sao lưu, phục hồi và nhập dữ liệu bên dưới áp dụng cho cây đang chọn: {name}. Hãy chuyển cây ở thanh trên cùng nếu muốn nhập vào cây khác.',
     backupData: 'Sao lưu dữ liệu',
     backupDataDescription:
       'Tải xuống định dạng file JSON, GEDCOM hoặc CSV (Zip). Chọn một điểm gốc bên dưới để chỉ sao lưu nhánh gia đình đó, hoặc chọn "Toàn bộ" để xuất toàn bộ cây.',
@@ -1530,6 +1532,11 @@ export const messages = {
     treeSwitcherHint: 'Chọn cây để xem và chỉnh sửa',
     treeActiveBadge: 'Đang xem',
     treeEmpty: 'Chưa có cây gia phả nào.',
+    treeNoAccessTitle: 'Chưa được phân quyền cây gia phả',
+    treeNoAccessDescription:
+      'Tài khoản của bạn đã được duyệt nhưng chưa được cấp quyền xem cây gia phả nào. Quản trị viên cần thêm tài khoản của bạn vào cây trước khi bạn có thể xem dữ liệu.',
+    treeNoAccessNote:
+      'Vui lòng liên hệ quản trị viên dòng họ và cung cấp email đăng nhập của bạn. Sau khi được phân quyền, hãy tải lại trang.',
     treesUpgradeRequired:
       'Tính năng nhiều cây cần nâng cấp cơ sở dữ liệu. Hãy vào Nâng cấp để chạy migration.',
     treeName: 'Tên cây',
@@ -1545,7 +1552,7 @@ export const messages = {
       'Xóa cây "{name}"? Toàn bộ thành viên và dữ liệu trong cây này sẽ bị xóa vĩnh viễn.',
     treeMembersTitle: 'Thành viên cây {name}',
     treeMembersDescription:
-      'Thêm người dùng đã có tài khoản bằng email của họ. Quản trị viên cây có thể quản lý thành viên, người biên tập được thêm/sửa dữ liệu, thành viên chỉ xem.',
+      'Thêm người dùng đã có tài khoản bằng email của họ vào cây đang xem. Mỗi người chỉ xem được những cây được thêm vào và tài khoản phải được duyệt trước. Quản trị viên cây có thể quản lý thành viên, người biên tập được thêm/sửa dữ liệu, thành viên chỉ xem.',
     treeMembersEmpty: 'Chưa có thành viên nào khác trong cây này.',
     treeMemberEmailPlaceholder: 'Email người dùng đã đăng ký',
     treeMemberAdd: 'Thêm thành viên',
@@ -2421,6 +2428,8 @@ export const messages = {
     backupTitle: 'Backup & restore',
     backupDescription:
       'Manage your data safely. Download a backup for storage or restore data from a saved file. This feature is for administrators only.',
+    dataActiveTree:
+      'Backup, restore, and import actions below apply to the selected tree: {name}. Switch trees in the top bar to import into another tree.',
     backupData: 'Back up data',
     backupDataDescription:
       'Download JSON, GEDCOM, or CSV (Zip) files. Choose a root below to back up only that family branch, or choose "All data" to export the entire tree.',
@@ -3173,6 +3182,11 @@ export const messages = {
     treeSwitcherHint: 'Choose a tree to view and edit',
     treeActiveBadge: 'Active',
     treeEmpty: 'No family trees yet.',
+    treeNoAccessTitle: 'No family tree access yet',
+    treeNoAccessDescription:
+      'Your account has been approved, but no family tree has been assigned to you yet. An administrator needs to add your account to a tree before you can view its data.',
+    treeNoAccessNote:
+      'Contact your family administrator and share your login email. Reload this page once access has been granted.',
     treesUpgradeRequired:
       'Multiple trees require a database upgrade. Run migrations from Upgrade.',
     treeName: 'Tree name',
@@ -3188,7 +3202,7 @@ export const messages = {
       'Delete tree "{name}"? All members and data in this tree will be permanently deleted.',
     treeMembersTitle: 'Members of {name}',
     treeMembersDescription:
-      'Add registered users by their email. Tree admins can manage members, editors can add or edit data, and members have view-only access.',
+      'Add registered users by their email to the tree you are viewing. Each user can only see the trees they were added to, and their account must be approved first. Tree admins can manage members, editors can add or edit data, and members have view-only access.',
     treeMembersEmpty: 'No members in this tree yet.',
     treeMemberEmailPlaceholder: 'Registered user email',
     treeMemberAdd: 'Add member',
