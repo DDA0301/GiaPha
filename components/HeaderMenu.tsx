@@ -7,9 +7,13 @@ import {
   BookOpen,
   ChevronDown,
   Database,
+  FolderTree,
   GitMerge,
   Info,
   Network,
+  Search,
+  Share2,
+  ShieldCheck,
   UserCircle,
   Users
 } from 'lucide-react'
@@ -19,10 +23,12 @@ import { usePopupMenu } from '@/hooks/usePopupMenu'
 import { useI18n } from '@/lib/i18n/useI18n'
 
 import LogoutButton from './LogoutButton'
+import { useTree } from './TreeProvider'
 import { useUser } from './UserProvider'
 
 export default function HeaderMenu() {
   const { user, isAdmin } = useUser()
+  const { isTreeAdmin } = useTree()
   const { t } = useI18n()
   const userEmail = user?.email
   const {
@@ -49,6 +55,12 @@ export default function HeaderMenu() {
       hover: 'hover:bg-amber-50 hover:text-amber-700'
     },
     {
+      href: '/dashboard/search',
+      icon: Search,
+      label: t('advancedSearch'),
+      hover: 'hover:bg-amber-50 hover:text-amber-700'
+    },
+    {
       href: '/dashboard/kinship',
       icon: GitMerge,
       label: t('kinship'),
@@ -65,6 +77,21 @@ export default function HeaderMenu() {
       icon: BarChart2,
       label: t('statistics'),
       hover: 'hover:bg-purple-50 hover:text-purple-700'
+    }
+  ]
+
+  const treeAdminLinks = [
+    {
+      href: '/dashboard/trees',
+      icon: FolderTree,
+      label: t('manageTrees'),
+      hover: 'hover:bg-amber-50 hover:text-amber-700'
+    },
+    {
+      href: '/dashboard/share',
+      icon: Share2,
+      label: t('shareTree'),
+      hover: 'hover:bg-amber-50 hover:text-amber-700'
     }
   ]
 
@@ -145,6 +172,26 @@ export default function HeaderMenu() {
                 </Link>
               ))}
 
+              {isTreeAdmin && (
+                <>
+                  <div className='mt-1 px-4 py-2'>
+                    <p className='text-sm font-medium text-amber-700'>
+                      {t('myTrees')}
+                    </p>
+                  </div>
+                  {treeAdminLinks.map(({ href, icon: Icon, label, hover }) => (
+                    <Link
+                      key={href}
+                      href={href}
+                      onClick={close}
+                      className={`flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-stone-700 transition-colors ${hover}`}>
+                      <Icon className='size-4' />
+                      {label}
+                    </Link>
+                  ))}
+                </>
+              )}
+
               {isAdmin && (
                 <>
                   <div className='mt-1 px-4 py-2'>
@@ -166,6 +213,13 @@ export default function HeaderMenu() {
               )}
 
               <div className='mx-4 my-1 h-px bg-stone-100' />
+              <Link
+                href='/dashboard/account'
+                onClick={close}
+                className='flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-stone-700 transition-colors hover:bg-amber-50 hover:text-amber-700'>
+                <ShieldCheck className='size-4' />
+                {t('accountSecurity')}
+              </Link>
               <Link
                 href='/about'
                 onClick={close}

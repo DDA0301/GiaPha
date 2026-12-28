@@ -4,7 +4,7 @@ import Link from 'next/link'
 
 import MemberForm from '@/components/MemberForm'
 import { getServerTranslations } from '@/lib/i18n/server'
-import { getProfile } from '@/utils/supabase/queries'
+import { getActiveTree } from '@/utils/tree/serverTree'
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getServerTranslations()
@@ -13,15 +13,13 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function NewMemberPage() {
-  const [{ t }, profile] = await Promise.all([
+  const [{ t }, active] = await Promise.all([
     getServerTranslations(),
-    getProfile()
+    getActiveTree()
   ])
 
-  const isAdmin = profile?.role === 'admin' && profile.is_active
-  const canEdit =
-    profile?.is_active === true &&
-    (profile.role === 'admin' || profile.role === 'editor')
+  const isAdmin = active.isTreeAdmin
+  const canEdit = active.canEdit
 
   // If user cannot edit, reject access
   if (!canEdit) {

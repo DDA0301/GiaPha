@@ -6,7 +6,8 @@ import { notFound } from 'next/navigation'
 import MemberForm from '@/components/MemberForm'
 import { getServerTranslations } from '@/lib/i18n/server'
 import { fetchPrivateDetails } from '@/utils/privateDetails'
-import { getProfile, getSupabase } from '@/utils/supabase/queries'
+import { getSupabase } from '@/utils/supabase/queries'
+import { getActiveTree } from '@/utils/tree/serverTree'
 import { isUuid } from '@/utils/uuid'
 
 interface PageProps {
@@ -20,16 +21,16 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function EditMemberPage({ params }: PageProps) {
-  const [{ t }, { id }, profile] = await Promise.all([
+  const [{ t }, { id }, active] = await Promise.all([
     getServerTranslations(),
     params,
-    getProfile()
+    getActiveTree()
   ])
   // A shortened or mistyped link is a 404, not a database error.
   if (!isUuid(id)) notFound()
 
-  const isAdmin = profile?.role === 'admin' && profile.is_active
-  const isEditor = profile?.role === 'editor' && profile.is_active
+  const isAdmin = active.isTreeAdmin
+  const isEditor = active.canEdit
   if (!isAdmin && !isEditor) {
     return (
       <div className='flex min-h-screen items-center justify-center bg-stone-50'>

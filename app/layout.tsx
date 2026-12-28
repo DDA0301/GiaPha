@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter, Playfair_Display } from 'next/font/google'
+import { Be_Vietnam_Pro } from 'next/font/google'
 
 import MotionProvider from '@/components/MotionProvider'
 import { I18nProvider } from '@/lib/i18n/I18nProvider'
@@ -10,13 +10,10 @@ import { rootMetadata } from '@/lib/metadata'
 
 import './globals.css'
 
-const inter = Inter({
+const beVietnam = Be_Vietnam_Pro({
   subsets: ['latin', 'vietnamese'],
-  variable: '--font-inter'
-})
-const playfair = Playfair_Display({
-  subsets: ['latin', 'vietnamese'],
-  variable: '--font-playfair'
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-be-vietnam'
 })
 
 export const viewport: Viewport = {
@@ -41,8 +38,7 @@ export default async function RootLayout({
 
   return (
     <html lang={locale}>
-      <body
-        className={`${inter.variable} ${playfair.variable} relative font-sans antialiased`}>
+      <body className={`${beVietnam.variable} relative font-sans antialiased`}>
         <MotionProvider>
           <I18nProvider initialLocale={locale} messages={getMessages(locale)}>
             {children}

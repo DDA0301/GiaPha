@@ -66,7 +66,7 @@ mock.module('@/utils/supabase/queries', () => ({
   getIsAdmin: async () => isAdmin,
   // Not used here; mock.module outlives the file, so keep every export.
   getUser: async () => null,
-  getProfile: async () => null,
+  getProfile: async () => (isAdmin ? { role: 'admin', is_active: true } : null),
   getPersonById: async () => ({ person: null, error: null }),
   getSupabase
 }))

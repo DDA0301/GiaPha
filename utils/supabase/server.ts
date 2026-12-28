@@ -2,7 +2,10 @@ import { createServerClient } from '@supabase/ssr'
 import { SupabaseClient } from '@supabase/supabase-js'
 import { cookies } from 'next/headers'
 
+import { TREE_COOKIE, validTreeId } from '@/utils/tree/constants'
+
 import { supabaseUrl as readSupabaseUrl, supabasePublishableKey } from './env'
+import { scopeSupabaseClient } from './treeScope'
 
 const supabaseUrl = readSupabaseUrl()
 const supabaseKey = supabasePublishableKey()
@@ -27,7 +30,7 @@ export const createClient = (
     } as unknown as SupabaseClient
   }
 
-  return createServerClient(supabaseUrl, supabaseKey, {
+  const supabase = createServerClient(supabaseUrl, supabaseKey, {
     cookies: {
       getAll() {
         return cookieStore.getAll()
@@ -45,4 +48,8 @@ export const createClient = (
       }
     }
   })
+
+  return scopeSupabaseClient(supabase, () =>
+    validTreeId(cookieStore.get(TREE_COOKIE)?.value)
+  )
 }

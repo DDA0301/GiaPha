@@ -1,34 +1,62 @@
 @import 'tailwindcss';
 
+/* Palette overrides: remap the warm stone/amber utilities used across the app
+   onto a cooler, softer sage + jade palette. */
+@theme {
+  --color-stone-50: #f6f9f7;
+  --color-stone-100: #edf3f0;
+  --color-stone-200: #dfe8e3;
+  --color-stone-300: #c6d5cd;
+  --color-stone-400: #9db5a9;
+  --color-stone-500: #7b9688;
+  --color-stone-600: #5f796b;
+  --color-stone-700: #4a6155;
+  --color-stone-800: #3a4d43;
+  --color-stone-900: #2c3a33;
+  --color-stone-950: #1a2320;
+
+  --color-amber-50: #eef7f4;
+  --color-amber-100: #dcefeb;
+  --color-amber-200: #bcded7;
+  --color-amber-300: #93c8be;
+  --color-amber-400: #67ac9f;
+  --color-amber-500: #468f82;
+  --color-amber-600: #347367;
+  --color-amber-700: #2c5c53;
+  --color-amber-800: #264a43;
+  --color-amber-900: #213e38;
+  --color-amber-950: #11221f;
+}
+
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #26342e;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
-  /* Typography */
-  --font-sans: var(--font-inter);
-  --font-serif: var(--font-playfair);
+  /* Typography: one calm sans family for both UI and headings */
+  --font-sans: var(--font-be-vietnam);
+  --font-serif: var(--font-be-vietnam);
 
-  --color-primary: #1c1917;
-  --color-secondary: #57534e;
-  --color-tertiary: #d97706;
-  --color-neutral: #fafaf9;
+  --color-primary: #26342e;
+  --color-secondary: #5d7268;
+  --color-tertiary: #347367;
+  --color-neutral: #f4f8f6;
   --color-surface: #ffffff;
-  --color-border: #e7e5e4;
+  --color-border: #e1eae5;
   --color-error: #dc2626;
 
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 12px;
-  --radius-xl: 16px;
-  --radius-3xl: 24px;
+  --radius-xl: 14px;
+  --radius-3xl: 20px;
 
-  --shadow-soft: 0 8px 30px rgb(0 0 0 / 0.04);
-  --shadow-soft-hover: 0 20px 40px rgb(0 0 0 / 0.08);
+  --shadow-soft: 0 4px 20px rgb(38 52 46 / 0.05);
+  --shadow-soft-hover: 0 10px 28px rgb(38 52 46 / 0.08);
 }
 
 body {
@@ -153,20 +181,24 @@ select {
 
 /* Design system buttons */
 .btn-primary {
-  @apply inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-primary px-4 py-4 text-sm font-medium text-surface transition duration-300 hover:-translate-y-1 hover:bg-[#292524] hover:shadow-soft-hover;
+  @apply inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-primary px-4 py-4 text-sm font-medium text-surface transition-colors duration-200 hover:bg-stone-700;
 }
 
 .btn-amber {
-  @apply inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full bg-tertiary px-3 py-2.5 text-sm font-medium text-primary transition duration-300 hover:-translate-y-1 hover:shadow-soft-hover;
+  @apply inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full bg-tertiary px-3 py-2.5 text-sm font-medium text-surface transition-colors duration-200 hover:bg-amber-700;
 }
 
 .btn-outline,
 .btn {
-  @apply inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl border border-border bg-transparent px-4 py-4 text-sm font-medium text-secondary transition-colors duration-300 hover:-translate-y-1 hover:bg-neutral;
+  @apply inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl border border-border bg-surface px-4 py-4 text-sm font-medium text-secondary transition-colors duration-200 hover:border-stone-300 hover:bg-stone-50;
+}
+
+.input {
+  @apply w-full rounded-xl border border-border bg-surface px-3 py-2.5 text-sm text-stone-800 outline-none transition-colors duration-200 placeholder:text-stone-400 focus:border-amber-400;
 }
 
 .btn-secondary {
-  @apply inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-secondary px-4 py-4 text-sm font-medium text-surface transition duration-300 hover:-translate-y-1 hover:bg-stone-700 hover:shadow-soft-hover;
+  @apply inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-secondary px-4 py-4 text-sm font-medium text-surface transition-colors duration-200 hover:bg-stone-700;
 }
 
 .badge-error {
@@ -174,7 +206,7 @@ select {
 }
 
 .card-feature {
-  @apply rounded-3xl bg-white/70 p-[32px] shadow-soft backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:shadow-soft-hover;
+  @apply rounded-3xl border border-border bg-surface p-7 transition-colors duration-200;
 }
 
 .title {

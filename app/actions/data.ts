@@ -27,18 +27,19 @@ import {
 } from '@/utils/backupPayload'
 import { filterBranch } from '@/utils/branchExport'
 import { fetchAllRows } from '@/utils/supabase/fetchAll'
-import { getIsAdmin, getSupabase } from '@/utils/supabase/queries'
+import { getSupabase } from '@/utils/supabase/queries'
+import { getActiveTree } from '@/utils/tree/serverTree'
 
 // ─── Export ───────────────────────────────────────────────────────────────────
 
 export async function exportData(
   exportRootId?: string
 ): Promise<BackupPayload | { error: string }> {
-  const [{ t }, isAdmin] = await Promise.all([
+  const [{ t }, active] = await Promise.all([
     getServerTranslations(),
-    getIsAdmin()
+    getActiveTree()
   ])
-  if (!isAdmin) {
+  if (!active.isTreeAdmin) {
     return { error: t('dataAccessDenied') }
   }
 
@@ -153,11 +154,11 @@ type SupabaseClient = Awaited<ReturnType<typeof getSupabase>>
  * `restore_backup` function, so a failure leaves the current data untouched.
  */
 export async function importData(importPayload: ImportPayload) {
-  const [{ t }, isAdmin] = await Promise.all([
+  const [{ t }, active] = await Promise.all([
     getServerTranslations(),
-    getIsAdmin()
+    getActiveTree()
   ])
-  if (!isAdmin) {
+  if (!active.isTreeAdmin) {
     return { error: t('dataAccessDenied') }
   }
 
@@ -167,7 +168,12 @@ export async function importData(importPayload: ImportPayload) {
   const supabase = await getSupabase()
   const payload = buildRestorePayload(importPayload)
 
-  const { data, error } = await supabase.rpc('restore_backup', { payload })
+  const { data, error } = await supabase.rpc(
+    'restore_backup',
+    active.activeTreeId
+      ? { payload, p_tree_id: active.activeTreeId }
+      : { payload }
+  )
   let imported: RestoreCounts
   let warning: string | undefined
 
@@ -200,11 +206,11 @@ export async function importData(importPayload: ImportPayload) {
  * duplicate scan and merge to handle.
  */
 export async function appendImportData(importPayload: ImportPayload) {
-  const [{ t }, isAdmin] = await Promise.all([
+  const [{ t }, active] = await Promise.all([
     getServerTranslations(),
-    getIsAdmin()
+    getActiveTree()
   ])
-  if (!isAdmin) {
+  if (!active.isTreeAdmin) {
     return { error: t('dataAccessDenied') }
   }
 
@@ -214,7 +220,12 @@ export async function appendImportData(importPayload: ImportPayload) {
   const supabase = await getSupabase()
   const payload = buildRestorePayload(remapImportIds(importPayload))
 
-  const { data, error } = await supabase.rpc('append_import', { payload })
+  const { data, error } = await supabase.rpc(
+    'append_import',
+    active.activeTreeId
+      ? { payload, p_tree_id: active.activeTreeId }
+      : { payload }
+  )
   if (error) {
     // No non-atomic fallback: half an import would be hard to undo by hand.
     return {

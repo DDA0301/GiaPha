@@ -197,16 +197,16 @@ export async function notifyAdminOfPendingUser({
   ) => translate(defaultLocale, key, values)
   const subject = t('approvalEmailSubject', { email })
   const html = `
-    <div style="font-family:Arial,sans-serif;line-height:1.6;color:#292524;max-width:640px">
-      <h2 style="color:#b45309">${escapeHtml(t('approvalEmailTitle'))}</h2>
+    <div style="font-family:Arial,sans-serif;line-height:1.6;color:#26342e;max-width:640px">
+      <h2 style="color:#2c5c53">${escapeHtml(t('approvalEmailTitle'))}</h2>
       <p>${escapeHtml(t('approvalEmailIntro'))}</p>
       <p><strong>${safeEmail}</strong></p>
       <p>
-        <a href="${escapeHtml(approveUrl)}" style="display:inline-block;background:#d97706;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none">
+        <a href="${escapeHtml(approveUrl)}" style="display:inline-block;background:#347367;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none">
           ${escapeHtml(t('approvalEmailButton'))}
         </a>
       </p>
-      <p style="color:#78716c;font-size:13px">${escapeHtml(t('approvalEmailExpiry', { days: APPROVAL_TOKEN_TTL_DAYS }))}</p>
+      <p style="color:#5d7268;font-size:13px">${escapeHtml(t('approvalEmailExpiry', { days: APPROVAL_TOKEN_TTL_DAYS }))}</p>
     </div>
   `
   const text = t('approvalEmailText', { email, url: approveUrl })

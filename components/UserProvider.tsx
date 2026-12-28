@@ -3,7 +3,7 @@
 import { SupabaseClient, User } from '@supabase/supabase-js'
 import { createContext, ReactNode, useContext, useMemo } from 'react'
 
-import { Profile } from '@/types'
+import { Profile, TreeRole } from '@/types'
 import { createClient } from '@/utils/supabase/client'
 
 interface UserState {
@@ -11,6 +11,7 @@ interface UserState {
   profile: Profile | null
   isAdmin: boolean
   isEditor: boolean
+  treeRole: TreeRole | null
   supabase: SupabaseClient
 }
 
@@ -19,20 +20,26 @@ const UserContext = createContext<UserState | undefined>(undefined)
 export function UserProvider({
   children,
   user,
-  profile
+  profile,
+  treeRole = null,
+  isLegacy = false
 }: {
   children: ReactNode
   user: User | null
   profile: Profile | null
+  treeRole?: TreeRole | null
+  isLegacy?: boolean
 }) {
   const supabase = useMemo(() => createClient(), [])
   const isActive = profile?.is_active === true
   const isAdmin = isActive && profile?.role === 'admin'
-  const isEditor = isActive && (profile?.role === 'editor' || isAdmin)
+  const globalEditor = isActive && (profile?.role === 'editor' || isAdmin)
+  const treeEditor = treeRole === 'admin' || treeRole === 'editor'
+  const isEditor = isLegacy ? globalEditor : treeEditor
 
   const value = useMemo(
-    () => ({ user, profile, isAdmin, isEditor, supabase }),
-    [user, profile, isAdmin, isEditor, supabase]
+    () => ({ user, profile, isAdmin, isEditor, treeRole, supabase }),
+    [user, profile, isAdmin, isEditor, treeRole, supabase]
   )
 
   return <UserContext.Provider value={value}>{children}</UserContext.Provider>

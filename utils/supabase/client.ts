@@ -1,6 +1,7 @@
 import { createBrowserClient } from '@supabase/ssr'
 import { SupabaseClient } from '@supabase/supabase-js'
 
+import { readClientTreeId, scopeSupabaseClient } from './treeScope'
 import { supabaseUrl as readSupabaseUrl, supabasePublishableKey } from './env'
 
 const supabaseUrl = readSupabaseUrl()
@@ -23,5 +24,8 @@ export const createClient = () => {
       }
     } as unknown as SupabaseClient
   }
-  return createBrowserClient(supabaseUrl, supabaseKey)
+  return scopeSupabaseClient(
+    createBrowserClient(supabaseUrl, supabaseKey),
+    readClientTreeId
+  )
 }

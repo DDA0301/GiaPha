@@ -6,10 +6,10 @@ import { messages } from '@/lib/i18n/messages'
 // app/manifest.ts is a metadata route, served at this fixed URL.
 export const MANIFEST_PATH = '/manifest.webmanifest'
 
-// Design tokens (DESIGN.md): primary deep stone for the browser chrome, neutral
-// limestone for the splash background.
-export const MANIFEST_THEME_COLOR = '#1c1917'
-export const MANIFEST_BACKGROUND_COLOR = '#fafaf9'
+// Design tokens (DESIGN.md): deep sage for the browser chrome, mist for the
+// splash background.
+export const MANIFEST_THEME_COLOR = '#26342e'
+export const MANIFEST_BACKGROUND_COLOR = '#f4f8f6'
 export const APPLE_TOUCH_ICON = '/apple-touch-icon.png'
 
 export const MANIFEST_ICONS: MetadataRoute.Manifest['icons'] = [

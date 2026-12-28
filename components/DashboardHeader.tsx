@@ -5,6 +5,7 @@ import config from '@/app/config'
 import GlobalMemberSearch from '@/components/GlobalMemberSearch'
 import HeaderMenu from '@/components/HeaderMenu'
 import LanguageSwitcher from '@/components/LanguageSwitcher'
+import TreeSwitcher from '@/components/TreeSwitcher'
 
 export default function DashboardHeader() {
   return (
@@ -28,7 +29,8 @@ export default function DashboardHeader() {
             </span>
           </Link>
         </div>
-        <div className='flex items-center gap-4'>
+        <div className='flex items-center gap-2 sm:gap-3'>
+          <TreeSwitcher />
           <GlobalMemberSearch />
           <LanguageSwitcher />
           <HeaderMenu />

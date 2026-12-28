@@ -11,7 +11,8 @@ import {
   collectDescendants
 } from '@/utils/generationUpdates'
 import { fetchAllRows, fetchInChunks } from '@/utils/supabase/fetchAll'
-import { getProfile, getSupabase, getUser } from '@/utils/supabase/queries'
+import { getSupabase, getUser } from '@/utils/supabase/queries'
+import { getActiveTree } from '@/utils/tree/serverTree'
 import { isUuid } from '@/utils/uuid'
 import { PersonNotDeletedError } from '@/utils/writeErrors'
 
@@ -26,12 +27,9 @@ export async function deleteMemberProfile(memberId: string) {
     return { error: t('invalidProfile') }
   }
 
-  const [profile, supabase] = await Promise.all([getProfile(), getSupabase()])
+  const [active, supabase] = await Promise.all([getActiveTree(), getSupabase()])
 
-  if (
-    !profile?.is_active ||
-    (profile.role !== 'admin' && profile.role !== 'editor')
-  ) {
+  if (!active.canEdit) {
     return {
       error: t('memberDeleteAccessDenied')
     }
@@ -95,12 +93,9 @@ export async function updateDescendantGenerationsAction(
       : { error: t('invalidGenerationDelta') }
   }
 
-  const [profile, supabase] = await Promise.all([getProfile(), getSupabase()])
+  const [active, supabase] = await Promise.all([getActiveTree(), getSupabase()])
 
-  if (
-    !profile?.is_active ||
-    (profile.role !== 'admin' && profile.role !== 'editor')
-  ) {
+  if (!active.canEdit) {
     return {
       error: t('memberEditAccessDenied')
     }

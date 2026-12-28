@@ -126,7 +126,7 @@ export default function ExportButton({
     // Loaded on click so the tree views don't ship the export libraries.
     const { toPng } = await import('html-to-image')
     const url = await toPng(element, {
-      backgroundColor: '#f5f5f4',
+      backgroundColor: '#eef2f0',
       cacheBust: true,
       filter: keepInExport,
       height,
@@ -154,7 +154,7 @@ export default function ExportButton({
     ])
 
     const imgData = await toPng(element, {
-      backgroundColor: '#f5f5f4',
+      backgroundColor: '#eef2f0',
       cacheBust: true,
       filter: keepInExport,
       height: cssHeight,
@@ -223,7 +223,7 @@ export default function ExportButton({
         const sh = Math.min(Math.round(tile.h / ptPerPx), imgHeight - sy)
         canvas.width = sw
         canvas.height = sh
-        ctx.fillStyle = '#f5f5f4'
+        ctx.fillStyle = '#eef2f0'
         ctx.fillRect(0, 0, sw, sh)
         ctx.drawImage(img, sx, sy, sw, sh, 0, 0, sw, sh)
         tiled.addImage(

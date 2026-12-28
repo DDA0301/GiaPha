@@ -70,9 +70,9 @@ function htmlResponse(content: string, status = 200, locale: Locale = 'vi') {
           <meta name="viewport" content="width=device-width, initial-scale=1" />
           <title>${escapeHtml(config.siteName)} - ${title}</title>
         </head>
-        <body style="margin:0;background:#fafaf9;font-family:Arial,sans-serif;color:#292524">
+        <body style="margin:0;background:#f4f8f6;font-family:Arial,sans-serif;color:#26342e">
           <main style="box-sizing:border-box;max-width:560px;margin:0 auto;padding:48px 20px">
-            <section style="background:#fff;border:1px solid #e7e5e4;border-radius:16px;padding:32px;box-shadow:0 4px 16px rgba(28,25,23,.06)">
+            <section style="background:#fff;border:1px solid #e1eae5;border-radius:16px;padding:32px;box-shadow:0 4px 16px rgba(38,52,46,.06)">
               ${content}
             </section>
           </main>
@@ -182,7 +182,7 @@ export async function GET(_request: Request, { params }: RouteContext) {
       <p>${t('approvalPendingText')}</p>
       <p style="font-weight:700">${escapeHtml(request.email)}</p>
       <form method="post">
-        <button type="submit" style="border:0;border-radius:8px;background:#d97706;color:#fff;cursor:pointer;font-size:16px;padding:11px 18px">
+        <button type="submit" style="border:0;border-radius:8px;background:#347367;color:#fff;cursor:pointer;font-size:16px;padding:11px 18px">
           ${t('approvalConfirm')}
         </button>
       </form>

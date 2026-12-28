@@ -2,6 +2,11 @@ import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 
 import { nextParamFor, safeNextPath } from '@/utils/safeNextPath'
+import {
+  TREE_COOKIE,
+  TREE_COOKIE_MAX_AGE,
+  validTreeId
+} from '@/utils/tree/constants'
 
 import { supabaseUrl as readSupabaseUrl, supabasePublishableKey } from './env'
 
@@ -25,6 +30,65 @@ let schemaReady = false
 // For tests: forget a previous successful probe.
 export function resetSchemaCheck() {
   schemaReady = false
+}
+
+// Keeps the `tree_id` cookie aligned with the trees the user can currently
+// open: picks the first accessible tree when there is no cookie, and replaces
+// (or clears) a stale cookie after the user switched trees or lost access.
+// Before the multi-tree upgrade the tables do not exist and this quietly does
+// nothing.
+function applyTreeCookie(
+  request: NextRequest,
+  response: NextResponse,
+  treeId: string | null
+): NextResponse {
+  if (treeId) request.cookies.set(TREE_COOKIE, treeId)
+  else request.cookies.delete(TREE_COOKIE)
+
+  // Rebuild the response like setAll does so the same request sees the cookie.
+  const next = NextResponse.next({ request })
+  response.cookies.getAll().forEach((cookie) => next.cookies.set(cookie))
+  if (treeId) {
+    next.cookies.set(TREE_COOKIE, treeId, {
+      path: '/',
+      maxAge: TREE_COOKIE_MAX_AGE,
+      sameSite: 'lax'
+    })
+  } else {
+    next.cookies.delete(TREE_COOKIE)
+  }
+  return next
+}
+
+async function withTreeCookie(
+  request: NextRequest,
+  supabase: ReturnType<typeof createServerClient>,
+  response: NextResponse
+): Promise<NextResponse> {
+  const cookieId = validTreeId(request.cookies.get(TREE_COOKIE)?.value)
+  let accessibleIds: string[] | null = null
+
+  try {
+    // RLS limits this list to the user's trees (global admins see all).
+    const { data, error } = await supabase
+      .from('trees')
+      .select('id')
+      .order('created_at', { ascending: true })
+      .order('id', { ascending: true })
+
+    if (!error && Array.isArray(data)) {
+      accessibleIds = data
+        .map((row) => row.id)
+        .filter((id): id is string => typeof id === 'string')
+    }
+  } catch {
+    // Pre-migration database: no trees yet.
+  }
+
+  if (accessibleIds === null) return response
+  if (cookieId && accessibleIds.includes(cookieId)) return response
+
+  return applyTreeCookie(request, response, accessibleIds[0] ?? null)
 }
 
 export async function updateSession(request: NextRequest) {
@@ -72,6 +136,10 @@ export async function updateSession(request: NextRequest) {
   const {
     data: { user }
   } = await supabase.auth.getUser()
+
+  if (user) {
+    supabaseResponse = await withTreeCookie(request, supabase, supabaseResponse)
+  }
 
   // Protected routes
   const protectedPaths = ['/dashboard']

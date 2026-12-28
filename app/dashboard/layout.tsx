@@ -7,8 +7,11 @@ import DashboardHeader from '@/components/DashboardHeader'
 import Footer from '@/components/Footer'
 import LanguageSwitcher from '@/components/LanguageSwitcher'
 import LogoutButton from '@/components/LogoutButton'
+import RealtimeSync from '@/components/RealtimeSync'
+import { TreeProvider } from '@/components/TreeProvider'
 import { UserProvider } from '@/components/UserProvider'
 import { getServerTranslations } from '@/lib/i18n/server'
+import { getActiveTree } from '@/utils/tree/serverTree'
 import { getProfile, getUser } from '@/utils/supabase/queries'
 
 export default async function DashboardLayout({
@@ -74,16 +77,31 @@ export default async function DashboardLayout({
     )
   }
 
+  const activeTree = await getActiveTree()
+
   return (
-    <UserProvider user={user} profile={profile}>
-      <div className='flex min-h-screen flex-col bg-neutral font-sans text-primary print:bg-white'>
-        <DashboardHeader />
-        {children}
-        <Footer
-          className='mt-auto border-t border-stone-200 bg-white'
-          showDisclaimer={true}
-        />
-      </div>
-    </UserProvider>
+    <TreeProvider
+      trees={activeTree.trees}
+      activeTreeId={activeTree.activeTreeId}
+      role={activeTree.role}
+      isTreeAdmin={activeTree.isTreeAdmin}
+      canEdit={activeTree.canEdit}
+      isLegacy={activeTree.isLegacy}>
+      <UserProvider
+        user={user}
+        profile={profile}
+        treeRole={activeTree.role}
+        isLegacy={activeTree.isLegacy}>
+        <div className='flex min-h-screen flex-col bg-neutral font-sans text-primary print:bg-white'>
+          <DashboardHeader />
+          <RealtimeSync />
+          {children}
+          <Footer
+            className='mt-auto border-t border-stone-200 bg-white'
+            showDisclaimer={true}
+          />
+        </div>
+      </UserProvider>
+    </TreeProvider>
   )
 }

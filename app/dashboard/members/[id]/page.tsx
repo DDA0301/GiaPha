@@ -14,9 +14,9 @@ import { memberPrintTitle } from '@/utils/memberPrint'
 import { fetchPrivateDetails } from '@/utils/privateDetails'
 import {
   getPersonById,
-  getProfile,
   getSupabase
 } from '@/utils/supabase/queries'
+import { getActiveTree } from '@/utils/tree/serverTree'
 import { isUuid } from '@/utils/uuid'
 
 interface PageProps {
@@ -36,18 +36,16 @@ export async function generateMetadata({
 }
 
 export default async function MemberDetailPage({ params }: PageProps) {
-  const [{ t }, { id }, profile] = await Promise.all([
+  const [{ t }, { id }, active] = await Promise.all([
     getServerTranslations(),
     params,
-    getProfile()
+    getActiveTree()
   ])
   // A shortened or mistyped link is a 404, not a database error.
   if (!isUuid(id)) notFound()
 
-  const isAdmin = profile?.role === 'admin' && profile.is_active
-  const canEdit =
-    profile?.is_active === true &&
-    (profile.role === 'admin' || profile.role === 'editor')
+  const isAdmin = active.isTreeAdmin
+  const canEdit = active.canEdit
 
   const supabase = await getSupabase()
 

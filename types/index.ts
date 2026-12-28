@@ -10,6 +10,45 @@ export interface Profile {
   updated_at: string
 }
 
+export type TreeRole = UserRole
+
+export interface Tree {
+  id: string
+  name: string
+  description: string | null
+  created_by: string | null
+  created_at: string
+  updated_at: string
+}
+
+export interface AccessibleTree {
+  id: string
+  name: string
+  description: string | null
+  role: TreeRole
+}
+
+export interface TreeMemberInfo {
+  user_id: string
+  email: string
+  role: TreeRole
+  created_at: string
+}
+
+export interface TreeShare {
+  id: string
+  tree_id: string
+  label: string | null
+  root_person_id: string | null
+  include_notes: boolean
+  expires_at: string | null
+  is_active: boolean
+  created_by: string | null
+  created_at: string
+  last_viewed_at: string | null
+  view_count: number
+}
+
 export interface AdminUserData {
   id: string
   email: string
@@ -20,6 +59,7 @@ export interface AdminUserData {
 
 export interface Person {
   id: string
+  tree_id?: string
   full_name: string
   gender: Gender
   birth_year: number | null
@@ -55,6 +95,7 @@ export interface Person {
 
 export interface Relationship {
   id: string
+  tree_id?: string
   type: RelationshipType
   person_a: string // UUID
   person_b: string // UUID
@@ -72,6 +113,7 @@ export interface PersonWithDetails extends Person {
 
 export interface GalleryItem {
   id: string
+  tree_id?: string
   title: string
   description: string | null
   image_url: string

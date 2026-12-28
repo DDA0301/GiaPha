@@ -17,7 +17,7 @@ export default function AboutContent({ siteName }: AboutContentProps) {
 
   return (
     <div className='relative flex min-h-screen flex-col bg-neutral selection:bg-amber-200 selection:text-amber-900'>
-      <div className='pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#80808008_1px,transparent_1px),linear-gradient(to_bottom,#80808008_1px,transparent_1px)] bg-size-[24px_24px]'></div>
+      <div className='pointer-events-none absolute inset-x-0 top-0 h-[480px] bg-[radial-gradient(700px_340px_at_50%_0%,#dcefeb,transparent)]'></div>
 
       <div className='absolute top-6 right-6 z-20'>
         <LanguageSwitcher />

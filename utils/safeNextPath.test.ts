@@ -17,6 +17,10 @@ describe('safeNextPath', () => {
     expect(safeNextPath('/dashboard?q=1')).toBe('/dashboard?q=1')
   })
 
+  test('allows the reset-password page after recovery links', () => {
+    expect(safeNextPath('/reset-password')).toBe('/reset-password')
+  })
+
   test('falls back to /dashboard for empty values', () => {
     expect(safeNextPath(null)).toBe('/dashboard')
     expect(safeNextPath(undefined)).toBe('/dashboard')

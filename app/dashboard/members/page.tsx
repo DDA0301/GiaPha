@@ -16,6 +16,7 @@ import {
 } from '@/utils/personColumns'
 import { fetchAllRowsOrThrow } from '@/utils/supabase/fetchAll'
 import { getProfile, getSupabase } from '@/utils/supabase/queries'
+import { getActiveTree } from '@/utils/tree/serverTree'
 import { pickDefaultRootId } from '@/utils/treeRoot'
 import { parseViewMode } from '@/utils/viewMode'
 
@@ -33,10 +34,11 @@ export default async function FamilyTreePage({ searchParams }: PageProps) {
   const initialView = view === undefined ? undefined : parseViewMode(view)
   const initialShowAvatar = avatar !== 'hide'
 
-  const profile = await getProfile()
-  const canEdit =
-    profile?.is_active === true &&
-    (profile.role === 'admin' || profile.role === 'editor')
+  const [profile, active] = await Promise.all([
+    getProfile(),
+    getActiveTree()
+  ])
+  const canEdit = active.canEdit
 
   // If view is list, we only need persons, not relationships.
   // We fetch persons for all views to pass down as a prop if we want, or let components fetch.

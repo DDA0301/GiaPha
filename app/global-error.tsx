@@ -36,14 +36,14 @@ export default function GlobalError({
           justifyContent: 'center',
           padding: 16,
           fontFamily: 'system-ui, sans-serif',
-          background: '#fafaf9',
-          color: '#292524'
+          background: '#f4f8f6',
+          color: '#26342e'
         }}>
         <main style={{ maxWidth: 420, textAlign: 'center' }}>
           <h1 style={{ fontSize: 22, marginBottom: 8 }}>
             {messages.globalErrorTitle}
           </h1>
-          <p style={{ fontSize: 14, color: '#78716c' }}>
+          <p style={{ fontSize: 14, color: '#5d7268' }}>
             {messages.globalErrorDescription}
           </p>
           <div
@@ -60,7 +60,7 @@ export default function GlobalError({
                 padding: '8px 16px',
                 borderRadius: 12,
                 border: 0,
-                background: '#d97706',
+                background: '#347367',
                 color: '#fff',
                 cursor: 'pointer'
               }}>
@@ -73,8 +73,8 @@ export default function GlobalError({
               style={{
                 padding: '8px 16px',
                 borderRadius: 12,
-                background: '#e7e5e4',
-                color: '#44403c',
+                background: '#e1eae5',
+                color: '#3a4d43',
                 textDecoration: 'none'
               }}>
               {messages.home}

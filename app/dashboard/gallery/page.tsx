@@ -13,7 +13,8 @@ import {
 } from '@/utils/galleryTags'
 import { PERSON_PICKER_COLUMNS } from '@/utils/personColumns'
 import { fetchAllRowsOrThrow } from '@/utils/supabase/fetchAll'
-import { getIsAdmin, getSupabase } from '@/utils/supabase/queries'
+import { getSupabase } from '@/utils/supabase/queries'
+import { getActiveTree } from '@/utils/tree/serverTree'
 
 export async function generateMetadata() {
   const { t } = await getServerTranslations()
@@ -32,9 +33,9 @@ export default async function GalleryPage({
     photo?: string | string[]
   }>
 }) {
-  const [supabase, isAdmin, params] = await Promise.all([
+  const [supabase, active, params] = await Promise.all([
     getSupabase(),
-    getIsAdmin(),
+    getActiveTree(),
     searchParams
   ])
 
@@ -89,7 +90,7 @@ export default async function GalleryPage({
         page={page}
         pageCount={pageCount}
         total={total}
-        isAdmin={isAdmin}
+        isAdmin={active.isTreeAdmin}
         persons={persons}
         memberId={memberId}
         photoId={photoId}

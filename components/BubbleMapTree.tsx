@@ -183,10 +183,10 @@ export default function BubbleMapTree({
       .transition()
       .duration(250)
       .attr('fill', (node) =>
-        effectiveSelectedNodeId === node.id ? '#fffbeb' : 'white'
+        effectiveSelectedNodeId === node.id ? '#eef7f4' : 'white'
       )
       .attr('stroke', (node) => {
-        if (effectiveSelectedNodeId === node.id) return '#d97706'
+        if (effectiveSelectedNodeId === node.id) return '#347367'
         return node.people[0].gender === 'male' ? '#3b82f6' : '#ec4899'
       })
       .attr('stroke-width', (node) => {
@@ -208,14 +208,14 @@ export default function BubbleMapTree({
         return isHighlighted ? 0.9 : 0.08
       })
       .attr('stroke', (link) => {
-        if (!highlightedNodeIds) return '#d6d3d1'
+        if (!highlightedNodeIds) return '#c6d5cd'
 
         const sourceId = getNodeId(link.source as string | GraphNode)
         const targetId = getNodeId(link.target as string | GraphNode)
         const isHighlighted =
           highlightedNodeIds.has(sourceId) && highlightedNodeIds.has(targetId)
 
-        return isHighlighted ? '#d97706' : '#d6d3d1'
+        return isHighlighted ? '#347367' : '#c6d5cd'
       })
       .attr('stroke-width', (link) => {
         if (!highlightedNodeIds) return 2

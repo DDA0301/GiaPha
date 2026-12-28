@@ -196,7 +196,7 @@ export function createBubbleTreeRenderer({
     .data(links)
     .join('line')
     .attr('class', 'bubble-link')
-    .attr('stroke', '#d6d3d1')
+    .attr('stroke', '#c6d5cd')
     .attr('stroke-width', 2)
 
   // Click, Enter and Space all select the node and centre it.
@@ -326,7 +326,7 @@ export function createBubbleTreeRenderer({
     .append('text')
     .attr('dy', (d) => d.radius + 18)
     .attr('text-anchor', 'middle')
-    .attr('fill', '#44403c')
+    .attr('fill', '#26342e')
     .attr('font-size', '14px')
     .attr('font-weight', (d) => (d.isRoot ? 600 : 400))
     .style('pointer-events', 'none')

@@ -31,8 +31,10 @@ export function safeNextPath(next: string | null | undefined): string {
   }
 
   if (url.origin !== BASE) return DEFAULT_NEXT_PATH
-  if (url.pathname !== '/dashboard' && !url.pathname.startsWith('/dashboard/'))
-    return DEFAULT_NEXT_PATH
+  const isDashboard =
+    url.pathname === '/dashboard' || url.pathname.startsWith('/dashboard/')
+  const isExtraAllowed = url.pathname === '/reset-password'
+  if (!isDashboard && !isExtraAllowed) return DEFAULT_NEXT_PATH
 
   return url.pathname + url.search + url.hash
 }
